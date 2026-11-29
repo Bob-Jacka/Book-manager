@@ -21,6 +21,9 @@ class Translator:
             self.system_lang = translators.get_region_of_server(if_print_region=False)
 
     def translate(self, string_to_translate: str):
+        """
+        Translate string and return or return None if string was None
+        """
         if string_to_translate is not None:
             return self.translate_serv.translateMe(
                 string_to_translate,

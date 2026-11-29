@@ -7,7 +7,6 @@ Responsible for local storage of history (on e-book device) and on remote target
 import os
 
 from core.entities.AbstractModule import Module
-from core.entities.Book_data import Book_data
 from data.Wrappers import log
 
 
@@ -64,7 +63,7 @@ class Kindle_history(Module):
         return list_with_history
 
     @log
-    def list_favourite_books(self) -> list[dict]:
+    def list_favourite_books(self) -> list[dict] | None:
         """
         Function for listing favourite books (books that saved in home directory)
         :return: None
@@ -72,26 +71,14 @@ class Kindle_history(Module):
         fav_books: list[dict] = list()
         stored_fav_books = os.listdir(self.config.path_to_stored_books())
         if len(stored_fav_books) == 0:
-            return []
+            return None
         else:
             for stored_book in stored_fav_books:
                 fav_books.append(self.__parse_line(stored_book))
             if len(fav_books) != 0:
                 return fav_books
             else:
-                return []
-
-    @log
-    def add_book_to_history(self, book: Book_data):
-        """
-        :param book: where first argument is path to book and second argument is book name
-        :return: bool result
-        """
-        if book is not None:
-            return self.memorize_module.add(book, 'only-local')
-        else:
-            self.local_logger.log('Failed to add book into history')
-            return False
+                return None
 
     @log
     def count_all_books(self) -> tuple[list[dict], list[dict], int]:
@@ -110,7 +97,7 @@ class Kindle_history(Module):
         Function for finding book in read file, by providing book name or name part.
         :return: None
         """
-        return self.memorize_module.find(book_to_find, 'only-local')
+        pass
 
     @log
     def check_for_duplicates(self) -> None:
